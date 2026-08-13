@@ -1,0 +1,30 @@
+# Forward request on the local machine for port 9090 to 10.246.155.50:8080 
+# which is a docker swarm active node (worker for example) t port 8080 on the 
+#docker server where 10.246.155.50:8080 is running.
+
+glenb@macfs ~ % ssh -p 3333 -N -L 9090:10.246.155.50:8080 glenb@192.168.0.6
+glenb@macfs ~ % ssh -p 3333 -N -L 5001:10.246.155.50:5001 glenb@192.168.0.6
+
+
+# Then go to a web broser on macfs desktop and enter http://localhost:9090
+# This will connect to a process in a container on the docker host machine
+# to a port published by the container on port 5005. THe docker host is 192.168.0.6
+# THe container is accessible from  127.0.0.1.
+# In the command ssh -L 9007:127.0.0.1:5005 ..., the address 127.0.0.1 is not evaluated by your local machine. Instead, your local SSH client hands that exact string over to the remote SSH server (192.168.0.6).The remote server is the one that resolves 127.0.0.1. Therefore, it points to the remote host's loopback interface, right where Docker is listening on port 5005.
+ssh -p 3333 -N -L 9007:127.0.0.1:5005 glenb@192.168.0.6
+
+# Alternative command:
+
+# Since your SSH command specifies the private container IP (172.19.0.3), you should target the actual port Nginx is listening on inside that container, which is 80.Run this corrected command on your remote machine:bashssh -p 3333 -N -L 9007:172.19.0.3:80 glenb@192.168.0.6
+
+kubectl port-forward pod/pod-name 8080:80 --address 127.0.0.1
+
+Step 2: Create the SSH tunnel from your local computerNow, open a new terminal window on your local computer (not the remote machine) to bridge your local browser to the remote session.Run this command on your local computer:
+
+ssh -N -L 8080:127.0.0.1:8080 user@remote-machine-ip
+
+-N: Tells SSH not to open a remote shell (just hold the tunnel open).-L 8080:127.0.0.1:8080: Redirects your local browser's port 8080 to the remote machine's port 8080.user@remote-machine-ip: Your username and IP address for the remote server.
+
+Step 3: Open your browserOpen your local web browser and type:http://localhost:8080  Your traffic will safely travel through the SSH tunnel, hit the remote host, and route straight into your multi-container pod.
+
+

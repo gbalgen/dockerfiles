@@ -1,0 +1,7 @@
+Helpful Commands for Your Next StepsAs you read through the service deployment and scaling sections of the book, keep these quick multipass shortcuts handy so you can easily manage the cluster from your host terminal:Deploy a Service (from the book's examples):bashmultipass exec manager1 -- docker service create --name web-app --replicas 3 -p 8080:80 nginx
+Use code with caution.Check Active Services and Tasks:bashmultipass exec manager1 -- docker service ls
+multipass exec manager1 -- docker service ps web-app
+Use code with caution.Cleanly Stop the Environment (When you take a break):
+
+bashmultipass stop --all
+Use code with caution.Resume Your Work Later:bashmultipass start --all

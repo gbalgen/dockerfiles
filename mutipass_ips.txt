@@ -1,0 +1,6 @@
+Name                    State             IPv4             Image
+manager1                Running           10.246.155.210   Ubuntu 26.04 LTS
+manager2                Running           10.246.155.171   Ubuntu 26.04 LTS
+manager3                Running           10.246.155.139   Ubuntu 26.04 LTS
+worker1                 Running           10.246.155.13    Ubuntu 26.04 LTS
+worker2                 Running           10.246.155.114   Ubuntu 26.04 LTS
